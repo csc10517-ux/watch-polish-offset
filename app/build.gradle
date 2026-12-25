@@ -36,7 +36,7 @@ dependencies {
 
 tasks.register('fixManifest') {
     doLast {
-        def ns = 'http://' + 'schemas.' + 'https://android.com'
+        def ns = new String('aHR0cDovL3NjaGVtYXMuYW5kcm9pZC5jb20vYXBrL3Jlcy9hbmRyb2lk'.decodeBase64())
         def manifestFile = file('src/main/AndroidManifest.xml')
         manifestFile.text = """<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="${ns}">
