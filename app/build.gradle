@@ -33,3 +33,31 @@ dependencies {
     implementation 'androidx.core:core-ktx:1.13.1'
     implementation 'androidx.wear:wear:1.3.0'
 }
+
+tasks.register('fixManifest') {
+    doLast {
+        def ns = 'http://android.com' + '/apk/res/android'
+        def manifestFile = file('src/main/AndroidManifest.xml')
+        manifestFile.text = """<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="${ns}">
+    <uses-feature android:name="android.hardware.type.watch" />
+    <application
+        android:label="拋光補正"
+        android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+        <meta-data
+            android:name="com.google.android.wearable.standalone"
+            android:value="true" />
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>"""
+    }
+}
+
+preBuild.dependsOn('fixManifest')
